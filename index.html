@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Easy-English</title>
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="assets/logo.png" type="image/x-icon">
+    <!-- Fontassome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+        integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Google font intrigation -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind + dasi Ui  -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- CSS External File -->
+    <link rel="stylesheet" href="style/style.css">
+
+</head>
+
+<body>
+    <!-- navbar section start -->
+    <header>
+        <div class="navbar bg-[rgba(186,222,255,0.3)] shadow-sm">
+            <div class="navbar-start">
+                <div class="dropdown">
+                    <div tabindex="0" role="button" class="btn btn-ghost lg:hidden">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h8m-8 6h16" />
+                        </svg>
+                    </div>
+                    <ul tabindex="-1"
+                        class="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
+                        <li>
+                            <a href="" class=""> <i class="fa-solid fa-circle-question"></i>
+                                FAQ</a>
+                        </li>
+                        <li>
+                            <a href="" class=""> <i class="fa-solid fa-book-open"></i>
+                                Learn</a>
+                        </li>
+                        <li>
+                            <a href="" class=""> <i class="fa-solid fa-right-from-bracket"></i>
+                                LogOut</a>
+                        </li>
+                    </ul>
+                </div>
+                <a class=" flex items-center gap-2">
+                    <span class="font-bold text-lg">English</span>
+                    <img src="assets/logo.png" alt="">
+                    <span class="font-semibold text-lg">জানালা</span>
+
+                </a>
+            </div>
+            <div class="navbar-end hidden lg:flex">
+                <ul class="menu menu-horizontal px-1 space-x-4">
+                    <li>
+                        <a href="" class="btn btn-outline btn-primary"> <i class="fa-solid fa-circle-question"></i>
+                            FAQ</a>
+                    </li>
+                    <li>
+                        <a href="" class="btn btn-outline btn-primary"> <i class="fa-solid fa-book-open"></i>
+                            Learn</a>
+                    </li>
+                    <li>
+                        <a href="" class="btn btn-outline btn-primary"> <i class="fa-solid fa-right-from-bracket"></i>
+                            LogOut</a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- Banner Section start -->
+    <section class=" flex flex-col-reverse md:flex-row gap-8 justify-between w-11/12 mx-auto items-center ">
+        <div class="content flex-1 text-center md:text-left">
+            <h2 class="text-4xl font-bold mb-6"><span class="text-[#00BCFF]">English</span> is Easy!! </h2>
+            <p class="font-bangla mb-6 ">আজ থেকেই আপনার ভাষা শেখার যাত্রা শুরু করুন। আপনি যদি নতুন হন অথবা
+                <br>আপনার দক্ষতা
+                বাড়াতে চান, আমাদের
+                Interactive Lessons আপনাকে নিয়ে <br> যাবে অন্য একটি Level এ
+            </p>
+
+            <div class="">
+                <input type="text" placeholder="Name" class="input input-neutral " />
+                <br>
+                <input type="text" placeholder="Password" class="input input-neutral my-4" />
+                <br>
+                <button class="btn btn-primary mb-6">Get Started</button>
+            </div>
+
+        </div>
+        <div class="image flex-1 ">
+            <img src="assets/hero-student.png" alt="">
+        </div>
+    </section>
+
+    <!-- Lessons Section starts -->
+    <section class="learn-section w-11/12 mx-auto items-center mt-16">
+
+        <h3 class="text-3xl font-bold text-center"><span class="text-[#00BCFF]">Let's</span> Learn Vocabularies</h3>
+
+        <!-- use api leason  -->
+        <div id="leason-container" class="flex flex-wrap justify-center items-center gap-4 my-10 ">
+
+        </div>
+
+        <!-- use Api and show details lesson when clicked -->
+        <div id="word-container" class="bg-[#F8F8F8] p-10 rounded-xl grid grid-cols-3 gap-4 my-8">
+
+            <!-- When Notion is clicked / By default text -->
+
+            <div class="bg-[#F8F8F8] text-center col-span-full ">
+                <p class="font-bangla text-xl text-[#79716B] my-6">আপনি এখনো কোন Lesson Select করেন নি।</p>
+                <h2 class="font-bangla text-4xl text-[#292524]">একটি Lesson Select করুন।</h2>
+            </div>
+
+
+
+        </div>
+
+
+
+    </section>
+
+    <h2>Just for git cheek
+    </h2>
+
+    <script src="index.js"></script>
+</body>
+
+</html>
