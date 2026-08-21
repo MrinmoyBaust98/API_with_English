@@ -41,6 +41,35 @@ const lessonId = (id) => {
         });
 }
 
+   // Show word details
+    const loadWordDetails= async (id)=>{
+        const url=`https://openapi.programming-hero.com/api/word/${id}`;
+        const res=await fetch(url);
+        const ddatils=await res.json();
+        showWordDetails(ddatils.data);
+    }
+
+    const showWordDetails=(word)=>{
+        const wordDetailsContainer=document.getElementById('word-details-container');
+        wordDetailsContainer.innerHTML=
+        `
+         <h1 class="font-bold text-2xl mb-3">${word.word} ( <span><i class="fa-solid fa-microphone-lines"></i></span>: ${word.pronunciation})</h1>
+        <p class="text-xl font-semibold">Meaning</p>
+        <p class="text-lg font-medium">${word.meaning? word.meaning: "অর্থ পাওয়া যায়নি"}</p>
+        <h3 class="text-xl font-bold mt-3">Example</h3>
+        <p class="text-lg font-medium mb-4">${word.sentence}</p>
+        <h4 class="text-xl font-semibold mb-2">সমার্থক শব্দ গুলো</h4>
+        <div class="flex justify-start gap-4 mb-3">
+            <p class="bg-[#D7E4EF] text-center p-2 rounded-md">${word.synonyms ? word.synonyms[0] : "সমার্থক শব্দ পাওয়া যায়নি"}</p>
+            <p class="bg-[#D7E4EF] text-center p-2 rounded-md">${word.synonyms ? word.synonyms[1] : "সমার্থক শব্দ পাওয়া যায়নি"}</p>
+            <p class="bg-[#D7E4EF] text-center p-2 rounded-md">${word.synonyms ? word.synonyms[2] : "সমার্থক শব্দ পাওয়া যায়নি"}</p>
+
+        </div>
+        `
+        const modal=document.getElementById('my_modal_5');
+        modal.showModal();
+    }
+
 const showWord = (words) => {
     // 1.get word container
     const wordContainer = document.getElementById('word-container');
@@ -69,7 +98,7 @@ const showWord = (words) => {
                 <p class="text-lg font-light">Meaning / Pronounciation</p>
                 <h2 class="text-[#18181B90] text-2xl font-bold font-bangla">"${word.meaning ? word.meaning : "অর্থ পাওয়া যায়নি"} / ${word.pronunciation}"</h2>
                 <div class="flex justify-between">
-                    <button class="bg-[#1A91FF20] p-2 rounded-md hover:bg-[#1A91FF70]"><i
+                    <button onclick="loadWordDetails(${word.id})" class="bg-[#1A91FF20] p-2 rounded-md hover:bg-[#1A91FF70]"><i
                             class="fa-solid fa-circle-info"></i></button>
                     <button class="bg-[#1A91FF20] p-2 rounded-md hover:bg-[#1A91FF70]"><i
                             class="fa-solid fa-volume"></i></button>
@@ -79,6 +108,8 @@ const showWord = (words) => {
         wordContainer.append(wordCard);
 
     });
+
+  
 }
 
 
